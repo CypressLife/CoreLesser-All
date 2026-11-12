@@ -7,7 +7,7 @@ import com.kotcrab.vis.ui.VisUI
 import ktx.app.KtxGame
 
 /**
- * 游戏入口（跨平台）。
+ * 游戏入口。
  *
  * 启动器在 :lwjgl3 模块里；以后新增 Android / iOS / Web 时，
  * 只需为每个平台写一个新的 launcher，这个类不用改。
@@ -21,7 +21,8 @@ class CorelesserGame : KtxGame<Screen>() {
         VisUI.load(VisUI.SkinScale.X1)
 
         addScreen(BootScreen())
-        setScreen<BootScreen>()
+        addScreen(MainScreen())
+        setScreen<MainScreen>()
     }
 
     override fun dispose() {
